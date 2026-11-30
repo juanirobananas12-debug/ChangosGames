@@ -19,6 +19,7 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 
 | Fecha | Tipo | Entrada | Estado |
 | --- | --- | --- | --- |
+| 2026-11-30 | fix | Celdas `<td>` en las tablas (datos de reservas alineados) | ✅ |
 | 2026-11-26 | deploy | Publicación en GitHub (rama `aplicacion-web`) | ✅ |
 | 2026-11-26 | chore | Pruebas funcionales en navegador | ✅ |
 | 2026-11-26 | chore | Puesta en marcha y pruebas de API en XAMPP | ✅ |
@@ -29,6 +30,16 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 | 2026-11-26 | decision | Mapeo de diagramas a base de datos y reglas de negocio | ✅ |
 | 2026-11-26 | chore | Extracción de requisitos de los 7 PDF | ✅ |
 | 2026-11-26 | docs | Creación de reglas del proyecto y bitácora inicial | ✅ |
+
+---
+
+## 2026-11-30 — [fix] Celdas `<td>` en las tablas (datos de reservas alineados)
+
+- **Qué:** el usuario reportó que una reserva se mostraba con todos los datos juntos en una sola casilla. Al inspeccionar el DOM se confirmó que `ui.js::tabla()` creaba los `<th>` del encabezado pero **no creaba `<td>`** en las filas: los valores se agregaban como nodos de texto directos dentro de `<tr>`. Ahora cada valor se envuelve en `el('td', {}, valor)`.
+- **Por qué:** sin celdas, los estilos `.tabla td` (padding, borde, alineación) no se aplicaban y la fila parecía una sola celda; el problema afectaba a **todas** las tablas (reservas, ventas, caja, registros y cuentas), no solo a reservas.
+- **Archivos:** `public/js/ui.js`, `bitacora.md`.
+- **Estado:** ✅ completado y verificado en navegador con autorización del usuario: el servidor PHP se reinició en `127.0.0.1:8000`, se hizo una reserva de prueba y la fila mostró 8 `<td>` alineados con sus 8 encabezados, sin errores en consola.
+- **Siguiente paso:** confirmar visualmente en el navegador del usuario; luego (con autorización) hacer commit/push a `aplicacion-web` y limpiar la reserva de prueba.
 
 ---
 

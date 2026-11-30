@@ -61,7 +61,7 @@ export function insignia(texto, tono = '') {
 
 export function tabla(columnas, filas) {
   const thead = el('thead', {}, el('tr', {}, columnas.map((c) => el('th', { texto: c }))));
-  const tbody = el('tbody', {}, filas.map((fila) => el('tr', {}, fila)));
+  const tbody = el('tbody', {}, filas.map((fila) => el('tr', {}, fila.map((valor) => el('td', {}, valor)))));
   return el('table', { clase: 'tabla' }, [thead, tbody]);
 }
 
