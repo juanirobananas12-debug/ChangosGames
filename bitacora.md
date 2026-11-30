@@ -19,6 +19,7 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 
 | Fecha | Tipo | Entrada | Estado |
 | --- | --- | --- | --- |
+| 2026-11-30 | chore | Limpieza de la prueba y publicación del fix | ✅ |
 | 2026-11-30 | fix | Celdas `<td>` en las tablas (datos de reservas alineados) | ✅ |
 | 2026-11-26 | deploy | Publicación en GitHub (rama `aplicacion-web`) | ✅ |
 | 2026-11-26 | chore | Pruebas funcionales en navegador | ✅ |
@@ -30,6 +31,16 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 | 2026-11-26 | decision | Mapeo de diagramas a base de datos y reglas de negocio | ✅ |
 | 2026-11-26 | chore | Extracción de requisitos de los 7 PDF | ✅ |
 | 2026-11-26 | docs | Creación de reglas del proyecto y bitácora inicial | ✅ |
+
+---
+
+## 2026-11-30 — [chore] Limpieza de la prueba y publicación del fix
+
+- **Qué:** se eliminó la reserva de prueba #1 y su registro de auditoría, y se restauraron los inventarios a los valores de `seeds.sql` (producto 3: 5, producto 1: 12; total 0 reservas, 0 ventas, 0 registros). Se hizo commit `38543c6` y se subió a la rama `aplicacion-web` de `juanirobananas12-debug/ChangosGames`.
+- **Por qué:** dejar la base de datos como estaba antes de la verificación y publicar la corrección con autorización del usuario.
+- **Archivos:** `bitacora.md`; base de datos `changosgames`.
+- **Estado:** ✅ completado.
+- **Siguiente paso:** ninguno pendiente; el servidor PHP sigue activo en `127.0.0.1:8000` para pruebas manuales.
 
 ---
 
