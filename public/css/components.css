@@ -1,5 +1,6 @@
 .boton {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -129,6 +130,65 @@ select:focus {
 
 .formulario--vertical {
   grid-template-columns: 1fr;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+fieldset.campo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie-2);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.opcion input {
+  width: auto;
+  margin: 0;
+}
+
+.etiquetas {
+  margin-top: 10px;
+}
+
+.recomendados {
+  margin-top: 16px;
+  border-color: var(--color-primario);
+}
+
+.recomendaciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.recomendacion {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--color-superficie-2);
 }
 
 .tabla {

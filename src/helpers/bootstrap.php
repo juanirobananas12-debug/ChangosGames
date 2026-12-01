@@ -11,6 +11,7 @@ require_once __DIR__ . '/Csrf.php';
 
 require_once __DIR__ . '/../models/Usuario.php';
 require_once __DIR__ . '/../models/Producto.php';
+require_once __DIR__ . '/../models/Etiqueta.php';
 require_once __DIR__ . '/../models/Reserva.php';
 require_once __DIR__ . '/../models/Venta.php';
 require_once __DIR__ . '/../models/Caja.php';
@@ -18,6 +19,7 @@ require_once __DIR__ . '/../models/Caja.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/CuentaController.php';
 require_once __DIR__ . '/../controllers/ProductoController.php';
+require_once __DIR__ . '/../controllers/EtiquetaController.php';
 require_once __DIR__ . '/../controllers/ReservaController.php';
 require_once __DIR__ . '/../controllers/VentaController.php';
 require_once __DIR__ . '/../controllers/CajaController.php';

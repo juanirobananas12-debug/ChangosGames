@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kiosco de autocobro de ChangosGames: elige tus juegos y paga sin cajero.">
+  <title>Autocobro · ChangosGames</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/autocobro.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__marca">
+      <span class="logo" aria-hidden="true">CG</span>
+      <div>
+        <h1>Autocobro</h1>
+        <p>ChangosGames · kiosco de autoservicio</p>
+      </div>
+    </div>
+    <nav class="topbar__nav" aria-label="Navegación del kiosco">
+      <a class="boton boton--enlace" href="index.html">Volver a la tienda</a>
+    </nav>
+    <div class="topbar__sesion" id="sesion"></div>
+  </header>
+
+  <main class="contenedor kiosco">
+    <section class="kiosco__catalogo" aria-label="Productos disponibles">
+      <div class="seccion__cabecera">
+        <div>
+          <h2>Elige tus juegos</h2>
+          <p>Agrega productos al carrito y paga tú mismo en efectivo o con tarjeta.</p>
+        </div>
+      </div>
+
+      <form id="buscador" class="fila kiosco__buscador" role="search">
+        <label class="campo__etiqueta" for="busqueda">Buscar juego</label>
+        <input id="busqueda" type="search" placeholder="Nombre, categoría o etiqueta" autocomplete="off">
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+
+      <div id="recomendados"></div>
+      <div id="productos" class="rejilla" aria-live="polite"></div>
+    </section>
+
+    <aside class="kiosco__carrito" aria-label="Carrito y pago">
+      <div class="tarjeta">
+        <h2>Tu carrito</h2>
+        <div id="carrito" class="carrito"></div>
+        <div id="total" class="kiosco__total" aria-live="polite"></div>
+        <div id="pago"></div>
+        <div id="recibo"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/autocobro.js"></script>
+</body>
+</html>

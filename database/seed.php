@@ -37,4 +37,22 @@ foreach ($usuarios as $u) {
     echo "Usuario listo: {$u[0]}\n";
 }
 
+// Gustos del cliente demo: se capturan como si acabara de crear su cuenta.
+$preferencias = ['plataformas', '2d', 'aventura', 'puzzle'];
+$stmtPref = $pdo->prepare(
+    'INSERT IGNORE INTO usuario_etiquetas (id_usuario, id_etiqueta)
+     SELECT u.id_usuario, e.id_etiqueta
+     FROM usuarios u CROSS JOIN etiquetas e
+     WHERE u.usuario = :usuario AND e.clave = :clave'
+);
+foreach ($preferencias as $clave) {
+    $stmtPref->execute([':usuario' => 'cliente', ':clave' => $clave]);
+}
+$pdo->prepare(
+    'UPDATE usuarios SET preferencias_definidas = 1
+     WHERE usuario = :usuario
+       AND EXISTS (SELECT 1 FROM usuario_etiquetas ue WHERE ue.id_usuario = usuarios.id_usuario)'
+)->execute([':usuario' => 'cliente']);
+
+echo "Gustos de ejemplo asignados al usuario cliente.\n";
 echo "Contraseña de prueba: Changos123!\n";

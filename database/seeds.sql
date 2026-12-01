@@ -2,6 +2,7 @@
 -- Los usuarios se crean con database/seed.php para usar password_hash().
 
 USE changosgames;
+SET NAMES utf8mb4;
 
 INSERT INTO roles (id_rol, nombre) VALUES
   (1, 'cliente'),
@@ -22,3 +23,12 @@ ON DUPLICATE KEY UPDATE nombre = VALUES(nombre);
 INSERT INTO inventario (id_producto, cantidad_de_productos) VALUES
   (1, 12), (2, 8), (3, 5), (4, 3), (5, 2), (6, 7)
 ON DUPLICATE KEY UPDATE cantidad_de_productos = VALUES(cantidad_de_productos);
+
+-- Etiquetas de ejemplo para que las recomendaciones funcionen desde el inicio.
+INSERT IGNORE INTO producto_etiquetas (id_producto, id_etiqueta)
+SELECT 1, id_etiqueta FROM etiquetas WHERE clave IN ('carreras','3d','multijugador')
+UNION ALL SELECT 2, id_etiqueta FROM etiquetas WHERE clave IN ('plataformas','2d','fantasia')
+UNION ALL SELECT 3, id_etiqueta FROM etiquetas WHERE clave IN ('deportes','3d','multijugador')
+UNION ALL SELECT 4, id_etiqueta FROM etiquetas WHERE clave IN ('aventura','3d','puzzle')
+UNION ALL SELECT 5, id_etiqueta FROM etiquetas WHERE clave IN ('arcade','2d','multijugador')
+UNION ALL SELECT 6, id_etiqueta FROM etiquetas WHERE clave IN ('rol','fantasia','3d','cooperativo');

@@ -11,6 +11,7 @@ final class ProductoController
     public function handle(string $accion): void
     {
         $modelo = new Producto($this->pdo);
+        $etiquetas = new Etiqueta($this->pdo);
 
         switch ($accion) {
             case 'listar':
@@ -30,6 +31,7 @@ final class ProductoController
                     'precio' => decimal($datos, 'precio'),
                     'cantidad' => entero($datos, 'cantidad', 0),
                     'estado' => opcion($datos, 'estado', ['pristino', 'dañado'], 'pristino'),
+                    'etiquetas' => $etiquetas->validar(is_array($datos['etiquetas'] ?? null) ? $datos['etiquetas'] : []),
                 ], $usuario['id']);
                 json_ok(['id_producto' => $id, 'mensaje' => 'Producto ingresado al inventario.'], 201);
                 break;
@@ -50,6 +52,7 @@ final class ProductoController
                     'lote' => texto($datos, 'lote', 50),
                     'precio' => decimal($datos, 'precio'),
                     'estado' => opcion($datos, 'estado', ['pristino', 'dañado'], 'pristino'),
+                    'etiquetas' => $etiquetas->validar(is_array($datos['etiquetas'] ?? null) ? $datos['etiquetas'] : []),
                 ], $usuario['id']);
                 json_ok(['mensaje' => 'Producto actualizado.']);
                 break;

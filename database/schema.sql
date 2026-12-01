@@ -6,6 +6,7 @@
 CREATE DATABASE IF NOT EXISTS changosgames
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE changosgames;
+SET NAMES utf8mb4;
 
 -- Roles: cliente, empleado, gerente (encargado) y administrador.
 CREATE TABLE IF NOT EXISTS roles (
@@ -25,6 +26,8 @@ CREATE TABLE IF NOT EXISTS usuarios (
   usuario VARCHAR(50) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   activo TINYINT(1) NOT NULL DEFAULT 1,
+  -- Los gustos se capturan SOLO al crear la cuenta; luego se marcan como definidos.
+  preferencias_definidas TINYINT(1) NOT NULL DEFAULT 0,
   creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id_usuario),
   UNIQUE KEY uq_usuarios_correo (correo),
@@ -62,6 +65,42 @@ CREATE TABLE IF NOT EXISTS inventario (
   CONSTRAINT fk_inventario_productos FOREIGN KEY (id_producto) REFERENCES productos (id_producto)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Etiquetas: enumeración <<enumeration>> de características del producto
+-- (plataformas, 2d, 3d, primera persona, etc.). Se usa para recomendar juegos
+-- según los gustos capturados al crear la cuenta.
+CREATE TABLE IF NOT EXISTS etiquetas (
+  id_etiqueta TINYINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  clave ENUM(
+    'plataformas','2d','3d','primera_persona','tercera_persona',
+    'carreras','deportes','arcade','aventura','rol',
+    'puzzle','estrategia','terror','fantasia','indie',
+    'multijugador','cooperativo'
+  ) NOT NULL,
+  nombre VARCHAR(40) NOT NULL,
+  PRIMARY KEY (id_etiqueta),
+  UNIQUE KEY uq_etiquetas_clave (clave)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Muchos a muchos: un producto tiene varias etiquetas.
+CREATE TABLE IF NOT EXISTS producto_etiquetas (
+  id_producto INT UNSIGNED NOT NULL,
+  id_etiqueta TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id_producto, id_etiqueta),
+  KEY idx_producto_etiquetas_etiqueta (id_etiqueta),
+  CONSTRAINT fk_producto_etiquetas_producto FOREIGN KEY (id_producto) REFERENCES productos (id_producto) ON DELETE CASCADE,
+  CONSTRAINT fk_producto_etiquetas_etiqueta FOREIGN KEY (id_etiqueta) REFERENCES etiquetas (id_etiqueta) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Gustos del cliente, capturados únicamente en el alta de la cuenta.
+CREATE TABLE IF NOT EXISTS usuario_etiquetas (
+  id_usuario INT UNSIGNED NOT NULL,
+  id_etiqueta TINYINT UNSIGNED NOT NULL,
+  PRIMARY KEY (id_usuario, id_etiqueta),
+  KEY idx_usuario_etiquetas_etiqueta (id_etiqueta),
+  CONSTRAINT fk_usuario_etiquetas_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario) ON DELETE CASCADE,
+  CONSTRAINT fk_usuario_etiquetas_etiqueta FOREIGN KEY (id_etiqueta) REFERENCES etiquetas (id_etiqueta) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Reservas: estados del diagrama de estados (abierta -> reservada -> pagada -> registrada; cancelada).
 -- Se añaden 'entregada' y 'vencida' para cubrir el diagrama de actividades (7 días y entrega).
 CREATE TABLE IF NOT EXISTS reservas (
@@ -87,10 +126,12 @@ CREATE TABLE IF NOT EXISTS ventas (
   numero_venta VARCHAR(20) NOT NULL,
   id_reserva INT UNSIGNED NULL,
   id_cliente INT UNSIGNED NOT NULL,
+  -- En autocobro el propio cliente figura como operador; el campo canal lo distingue.
   id_empleado INT UNSIGNED NOT NULL,
   fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   total_venta DECIMAL(10,2) NOT NULL,
   metodo_de_pago ENUM('efectivo','tarjeta') NOT NULL,
+  canal ENUM('mostrador','autocobro') NOT NULL DEFAULT 'mostrador',
   estado ENUM('pagada','registrada','cancelada') NOT NULL DEFAULT 'pagada',
   PRIMARY KEY (id_venta),
   UNIQUE KEY uq_ventas_numero (numero_venta),
@@ -142,3 +183,23 @@ CREATE TABLE IF NOT EXISTS registros (
   KEY idx_registros_fecha (creado_en),
   CONSTRAINT fk_registros_usuario FOREIGN KEY (id_usuario) REFERENCES usuarios (id_usuario)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Valores de la enumeración Etiqueta. Se insertan de forma idempotente.
+INSERT IGNORE INTO etiquetas (id_etiqueta, clave, nombre) VALUES
+  (1, 'plataformas', 'Plataformas'),
+  (2, '2d', '2D'),
+  (3, '3d', '3D'),
+  (4, 'primera_persona', 'Primera persona'),
+  (5, 'tercera_persona', 'Tercera persona'),
+  (6, 'carreras', 'Carreras'),
+  (7, 'deportes', 'Deportes'),
+  (8, 'arcade', 'Arcade'),
+  (9, 'aventura', 'Aventura'),
+  (10, 'rol', 'Rol'),
+  (11, 'puzzle', 'Puzzle'),
+  (12, 'estrategia', 'Estrategia'),
+  (13, 'terror', 'Terror'),
+  (14, 'fantasia', 'Fantasía'),
+  (15, 'indie', 'Indie'),
+  (16, 'multijugador', 'Multijugador'),
+  (17, 'cooperativo', 'Cooperativo');

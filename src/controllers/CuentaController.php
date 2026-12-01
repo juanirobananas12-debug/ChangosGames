@@ -11,18 +11,34 @@ final class CuentaController
     public function handle(string $accion): void
     {
         $modelo = new Usuario($this->pdo);
+        $etiquetas = new Etiqueta($this->pdo);
         $datos = body();
 
         switch ($accion) {
             case 'registrar-cliente':
                 requeridos($datos, ['nombre', 'correo', 'usuario', 'contraseña']);
-                $id = $modelo->crear(
-                    texto($datos, 'nombre', 100),
-                    correo_valido($datos),
-                    texto($datos, 'usuario', 50),
-                    (string) $datos['contraseña'],
-                    $this->idRol('cliente')
-                );
+                $claves = $etiquetas->validar(is_array($datos['etiquetas'] ?? null) ? $datos['etiquetas'] : []);
+                if ($claves === []) {
+                    json_error('Selecciona al menos una etiqueta de tus gustos.', 422);
+                }
+
+                $this->pdo->beginTransaction();
+                try {
+                    $id = $modelo->crear(
+                        texto($datos, 'nombre', 100),
+                        correo_valido($datos),
+                        texto($datos, 'usuario', 50),
+                        (string) $datos['contraseña'],
+                        $this->idRol('cliente')
+                    );
+                    $etiquetas->guardarPreferencias($id, $claves);
+                    $this->pdo->commit();
+                } catch (Throwable $e) {
+                    if ($this->pdo->inTransaction()) {
+                        $this->pdo->rollBack();
+                    }
+                    json_error($e->getMessage(), 422);
+                }
                 json_ok(['id_usuario' => $id, 'mensaje' => 'Cuenta de cliente creada. Ya puedes iniciar sesión.'], 201);
                 break;
 

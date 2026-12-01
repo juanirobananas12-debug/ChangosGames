@@ -191,7 +191,10 @@ git push origin nombre-de-la-rama
 - [x] Definir el esquema inicial en `database/schema.sql`.
 - [x] Implementar la aplicación web a partir de los diagramas de `C:\changosgames`.
 - [x] Importar la base de datos y probar la API y la interfaz en XAMPP/navegador.
+- [x] Agregar la enumeración `Etiqueta`, `Producto.etiquetas` y recomendaciones por gustos capturados al crear la cuenta.
+- [x] Agregar el kiosco funcional de autocobro (`public/autocobro.html`).
+- [x] Documentar el diagrama de clases actualizado en `docs/diagrama_clases_actualizado.md`.
 
 ---
 
-_Ultima actualización: 2026-11-26._
+_Ultima actualización: 2026-12-01._

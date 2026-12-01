@@ -52,6 +52,11 @@ export const api = {
 
   listarProductos: (q = '') => peticion('productos.php', 'listar', { parametros: { q } }),
   ingresarProducto: (datos) => peticion('productos.php', 'ingresar', { metodo: 'POST', datos }),
+  actualizarProducto: (datos) => peticion('productos.php', 'actualizar', { metodo: 'POST', datos }),
+
+  listarEtiquetas: () => peticion('etiquetas.php', 'listar'),
+  misPreferencias: () => peticion('etiquetas.php', 'preferencias'),
+  recomendados: () => peticion('etiquetas.php', 'recomendados'),
 
   crearReserva: (datos) => peticion('reservas.php', 'crear', { metodo: 'POST', datos }),
   misReservas: () => peticion('reservas.php', 'mias'),
@@ -62,6 +67,8 @@ export const api = {
 
   listarVentas: () => peticion('ventas.php', 'listar'),
   crearVenta: (datos) => peticion('ventas.php', 'crear', { metodo: 'POST', datos }),
+  crearAutocobro: (datos) => peticion('ventas.php', 'autocobro', { metodo: 'POST', datos }),
+  reciboVenta: (id_venta) => peticion('ventas.php', 'recibo', { parametros: { id_venta } }),
   cancelarVenta: (datos) => peticion('ventas.php', 'cancelar', { metodo: 'POST', datos }),
 
   movimientos: (tipo = '') => peticion('caja.php', 'movimientos', { parametros: { tipo } }),

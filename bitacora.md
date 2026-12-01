@@ -19,6 +19,7 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 
 | Fecha | Tipo | Entrada | Estado |
 | --- | --- | --- | --- |
+| 2026-12-01 | feat | Etiquetas, recomendaciones y kiosco de autocobro | ✅ |
 | 2026-11-30 | chore | Limpieza de la prueba y publicación del fix | ✅ |
 | 2026-11-30 | fix | Celdas `<td>` en las tablas (datos de reservas alineados) | ✅ |
 | 2026-11-26 | deploy | Publicación en GitHub (rama `aplicacion-web`) | ✅ |
@@ -31,6 +32,16 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 | 2026-11-26 | decision | Mapeo de diagramas a base de datos y reglas de negocio | ✅ |
 | 2026-11-26 | chore | Extracción de requisitos de los 7 PDF | ✅ |
 | 2026-11-26 | docs | Creación de reglas del proyecto y bitácora inicial | ✅ |
+
+---
+
+## 2026-12-01 — [feat] Etiquetas, recomendaciones y kiosco de autocobro
+
+- **Qué:** en la rama `etiquetas-autocobro` de `C:\Autochangos` se agregó la enumeración `Etiqueta` y el atributo `Producto.etiquetas` (tablas `etiquetas`, `producto_etiquetas` y `usuario_etiquetas`). El alta de clientes ahora incluye un formulario pequeño de gustos (1 a 6 etiquetas) que solo se puede completar al crear la cuenta; después queda bloqueado con `usuarios.preferencias_definidas`. El catálogo y el kiosco muestran recomendaciones ordenadas por coincidencias de etiquetas. También se agregó el kiosco `public/autocobro.html`: carrito, pago en efectivo/tarjeta, cálculo de cambio, descuento de stock, ingreso en caja y comprobante. Las ventas distinguen `canal = 'mostrador' | 'autocobro'`.
+- **Por qué:** cumplir la petición de recomendar juegos según los gustos capturados al crear la cuenta y ofrecer una interfaz funcional de autocobro, sin alterar los PDF originales.
+- **Archivos:** `database/schema.sql`, `database/seeds.sql`, `database/seed.php`, `database/migration_etiquetas_autocobro.sql`, `src/helpers/bootstrap.php`, `src/models/Etiqueta.php`, `src/models/Producto.php`, `src/models/Venta.php`, `src/controllers/EtiquetaController.php`, `src/controllers/CuentaController.php`, `src/controllers/ProductoController.php`, `src/controllers/VentaController.php`, `api/etiquetas.php`, `public/js/api.js`, `public/js/main.js`, `public/autocobro.html`, `public/js/autocobro.js`, `public/css/autocobro.css`, `public/css/components.css`, `docs/diagrama_clases_actualizado.md`, `docs/README.md`, `README.md`, `claude.md`, `bitacora.md`.
+- **Estado:** implementado, validado y publicado. `php -l` sin errores, migración aplicada a `changosgames`, y pruebas reales: login del cliente demo, 17 etiquetas disponibles, recomendaciones por coincidencias, alta de cuenta con gustos (vía API y vía navegador), etiquetas al ingresar producto, pago de autocobro con recibo, descuento de stock e ingreso en caja. También se verificó que el autocobro sin stock responde `409` y el alta sin etiquetas responde `422`. El kiosco y el catálogo cargan sin errores de consola.
+- **Siguiente paso:** ninguna pendiente; la rama `etiquetas-autocobro` queda publicada para revisión.
 
 ---
 

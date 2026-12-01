@@ -1,11 +1,11 @@
 /** Aplicación ChangosGames: catálogo, reservas, ventas, caja y cuentas. */
 import { api } from './api.js';
 import {
-  el, campo, boton, insignia, tabla, cabecera, tarjeta, medidor,
+  el, campo, boton, insignia, tabla, cabecera, medidor,
   vacio, moneda, fecha, aviso, confirmar,
 } from './ui.js';
 
-const estado = { usuario: null, productos: [], busqueda: '', seccion: 'catalogo' };
+const estado = { usuario: null, productos: [], recomendados: [], etiquetas: [], busqueda: '', seccion: 'catalogo' };
 const $ = (id) => document.getElementById(id);
 
 const ROLES = {
@@ -51,6 +51,7 @@ function construirNav() {
     nav.append(boton(etiqueta, () => mostrar(id), { variante: 'enlace' }));
     nav.lastElementChild.dataset.seccion = id;
   }
+  nav.append(el('a', { href: 'autocobro.html', clase: 'boton boton--enlace', texto: 'Autocobro' }));
 }
 
 function construirSesion() {
@@ -84,8 +85,12 @@ function refrescar() {
 
 async function cargarCatalogo() {
   try {
-    const respuesta = await api.listarProductos(estado.busqueda);
-    estado.productos = respuesta.productos;
+    const [productos, recomendados] = await Promise.all([
+      api.listarProductos(estado.busqueda),
+      estado.usuario?.rol === 'cliente' ? api.recomendados() : Promise.resolve({ productos: [] }),
+    ]);
+    estado.productos = productos.productos;
+    estado.recomendados = recomendados.productos || [];
   } catch (error) {
     aviso(error.message, true);
   }
@@ -120,6 +125,10 @@ function pintarCatalogo() {
   }));
   seccion.append(panel);
 
+  if (estado.usuario?.rol === 'cliente') {
+    seccion.append(bloqueRecomendados());
+  }
+
   if (esEmpleado()) {
     seccion.append(el('h3', { texto: 'Ingresar producto al inventario', style: 'margin:24px 0 12px' }));
     seccion.append(formularioIngresoProducto());
@@ -141,13 +150,59 @@ function pintarCatalogo() {
         ? boton('Reservar', () => abrirReserva(producto), { desactivado: sinStock })
         : insignia(sinStock ? 'Agotado' : `${producto.cantidad_de_productos} disponibles`, sinStock ? 'peligro' : 'ok'),
     ];
-    rejilla.append(tarjeta(
-      producto.nombre,
-      `${producto.categoria} · ${producto.clasificacion} · Catálogo ${producto.catalogo} · Lote ${producto.lote}`,
-      pie,
-    ));
+    const chips = producto.etiquetas
+      ? el('div', { clase: 'fila etiquetas' }, producto.etiquetas.split(',').map((nombre) => insignia(nombre.trim())))
+      : null;
+    rejilla.append(el('article', { clase: 'tarjeta' }, [
+      el('h3', { clase: 'tarjeta__titulo', texto: producto.nombre }),
+      el('p', { clase: 'tarjeta__texto', texto: `${producto.categoria} · ${producto.clasificacion} · Catálogo ${producto.catalogo} · Lote ${producto.lote}` }),
+      chips,
+      el('div', { clase: 'tarjeta__pie' }, pie),
+    ]));
   }
   seccion.append(rejilla);
+}
+
+function bloqueRecomendados() {
+  const bloque = el('div', { clase: 'tarjeta recomendados' }, [
+    el('h3', { clase: 'tarjeta__titulo', texto: 'Recomendados para ti' }),
+    el('p', {
+      clase: 'tarjeta__texto',
+      texto: estado.recomendados.length
+        ? 'Juegos que coinciden con los gustos que registraste al crear tu cuenta.'
+        : 'Aún no hay juegos disponibles que coincidan con tus gustos.',
+    }),
+  ]);
+
+  if (estado.recomendados.length > 0) {
+    const fila = el('div', { clase: 'recomendaciones' });
+    for (const producto of estado.recomendados) {
+      fila.append(el('div', { clase: 'recomendacion' }, [
+        el('strong', { texto: producto.nombre }),
+        el('span', { clase: 'tarjeta__texto', texto: `${producto.categoria} · ${moneda(producto.precio)}` }),
+        boton('Reservar', () => abrirReserva(producto), { variante: 'secundario' }),
+      ]));
+    }
+    bloque.append(fila);
+  }
+  return bloque;
+}
+
+function campoEtiquetas(nombre = 'etiquetas', leyenda = 'Gustos y características') {
+  const grupo = el('fieldset', { clase: 'campo campo--ancho' }, [
+    el('legend', { clase: 'campo__etiqueta', texto: leyenda }),
+    el('p', { clase: 'tarjeta__texto', texto: 'Elige hasta 6 etiquetas. Solo se preguntan al crear la cuenta.' }),
+  ]);
+  const opciones = el('div', { clase: 'opciones' });
+  for (const etiqueta of estado.etiquetas) {
+    const id = `et-${nombre}-${etiqueta.id_etiqueta}`;
+    opciones.append(el('label', { clase: 'opcion', for: id }, [
+      el('input', { type: 'checkbox', id, name: `${nombre}[]`, value: etiqueta.clave }),
+      el('span', { texto: etiqueta.nombre }),
+    ]));
+  }
+  grupo.append(opciones);
+  return grupo;
 }
 
 function formularioIngresoProducto() {
@@ -164,6 +219,7 @@ function formularioIngresoProducto() {
         precio: Number(datos.get('precio')),
         cantidad: Number(datos.get('cantidad')),
         estado: datos.get('estado'),
+        etiquetas: datos.getAll('etiquetas[]'),
       });
       aviso('Producto ingresado al inventario.');
       form.reset();
@@ -182,6 +238,7 @@ function formularioIngresoProducto() {
     campo('Precio', 'precio', { tipo: 'number', paso: '0.01' }),
     campo('Cantidad', 'cantidad', { tipo: 'number' }),
     campo('Estado', 'estado', { opciones: [['pristino', 'Pristino'], ['dañado', 'Dañado']] }),
+    campoEtiquetas('etiquetas', 'Etiquetas del juego'),
     boton('Ingresar', null, { tipo: 'submit' }),
   );
   return form;
@@ -403,6 +460,7 @@ function pintarVentas(ventas) {
       venta.numero_venta,
       fecha(venta.fecha),
       venta.cliente,
+      venta.canal === 'autocobro' ? insignia('Autocobro', 'aviso') : 'Mostrador',
       moneda(venta.total_venta),
       venta.metodo_de_pago,
       insignia(venta.estado, tono),
@@ -411,7 +469,7 @@ function pintarVentas(ventas) {
   });
 
   seccion.append(el('div', { clase: 'contenedor-tabla' }, tabla(
-    ['Venta', 'Fecha', 'Cliente', 'Total', 'Pago', 'Estado', 'Acciones'], filas,
+    ['Venta', 'Fecha', 'Cliente', 'Canal', 'Total', 'Pago', 'Estado', 'Acciones'], filas,
   )));
 }
 
@@ -587,14 +645,24 @@ function pintarAcceso() {
   const registro = el('form', { clase: 'formulario formulario--vertical', onsubmit: async (evento) => {
     evento.preventDefault();
     const datos = new FormData(registro);
+    const etiquetas = datos.getAll('etiquetas[]');
+    if (etiquetas.length === 0) {
+      aviso('Selecciona al menos una etiqueta de tus gustos.', true);
+      return;
+    }
+    if (etiquetas.length > 6) {
+      aviso('Puedes elegir hasta 6 etiquetas.', true);
+      return;
+    }
     try {
       await api.registrarCliente({
         nombre: datos.get('nombre'),
         correo: datos.get('correo'),
         usuario: datos.get('usuario'),
         contraseña: datos.get('contraseña'),
+        etiquetas,
       });
-      aviso('Cuenta creada. Ahora puedes iniciar sesión.');
+      aviso('Cuenta creada con tus gustos. Ahora puedes iniciar sesión.');
       registro.reset();
     } catch (error) {
       aviso(error.message, true);
@@ -605,6 +673,7 @@ function pintarAcceso() {
     campo('Correo', 'correo', { tipo: 'email' }),
     campo('Usuario', 'usuario'),
     campo('Contraseña', 'contraseña', { tipo: 'password' }),
+    campoEtiquetas('etiquetas', 'Tus gustos de videojuegos'),
     boton('Crear cuenta de cliente', null, { tipo: 'submit' }),
   );
 
@@ -621,8 +690,12 @@ function pintarAcceso() {
 
 async function iniciar() {
   try {
-    const respuesta = await api.yo();
-    estado.usuario = respuesta.usuario;
+    const [sesion, etiquetas] = await Promise.all([
+      api.yo(),
+      api.listarEtiquetas(),
+    ]);
+    estado.usuario = sesion.usuario;
+    estado.etiquetas = etiquetas.etiquetas;
   } catch (error) {
     aviso(error.message, true);
   }
