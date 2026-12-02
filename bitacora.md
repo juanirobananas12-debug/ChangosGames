@@ -19,6 +19,7 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 
 | Fecha | Tipo | Entrada | Estado |
 | --- | --- | --- | --- |
+| 2026-12-02 | style | Rediseño tropical con changos (sitio + kiosco) | ✅ |
 | 2026-12-01 | feat | Etiquetas, recomendaciones y kiosco de autocobro | ✅ |
 | 2026-11-30 | chore | Limpieza de la prueba y publicación del fix | ✅ |
 | 2026-11-30 | fix | Celdas `<td>` en las tablas (datos de reservas alineados) | ✅ |
@@ -32,6 +33,16 @@ Registro cronológico de cambios, decisiones y despliegues del proyecto.
 | 2026-11-26 | decision | Mapeo de diagramas a base de datos y reglas de negocio | ✅ |
 | 2026-11-26 | chore | Extracción de requisitos de los 7 PDF | ✅ |
 | 2026-11-26 | docs | Creación de reglas del proyecto y bitácora inicial | ✅ |
+
+---
+
+## 2026-12-02 — [style] Rediseño tropical con changos (sitio + kiosco)
+
+- **Qué:** en la rama `rediseno-tropical` de `C:\Autochangos` se reescribieron los estilos de `public/css/variables.css`, `layout.css`, `components.css` y `autocobro.css`. La nueva identidad usa verde selva de fondo, banana/mango para las acciones, turquesa y coral como acentos, logo circular con 🐵, cintas tropicales en las tarjetas, tabla con filas alternas y hover, chips de etiquetas resaltados, toast con 🍌/🙈, medidores con brillo, total del kiosco tipo panel banana y recibo con borde turquesa. No se modificó HTML, JavaScript, API ni base de datos.
+- **Por qué:** el usuario pidió un rediseño con estilo tropical y changos para todo el sitio y el kiosco, manteniendo la lógica existente.
+- **Archivos:** `public/css/variables.css`, `public/css/layout.css`, `public/css/components.css`, `public/css/autocobro.css`, `claude.md`, `bitacora.md`.
+- **Estado:** implementado y probado en navegador: catálogo, reservas, ventas, caja y reportes, cuentas y kiosco de autocobro cargan sin errores de consola ni desbordes horizontales; el carrito y el total del kiosco se pintan correctamente.
+- **Siguiente paso:** revisar la rama `rediseno-tropical` y, con confirmación del usuario, publicarla o ajustar la paleta.
 
 ---
 

@@ -194,7 +194,8 @@ git push origin nombre-de-la-rama
 - [x] Agregar la enumeración `Etiqueta`, `Producto.etiquetas` y recomendaciones por gustos capturados al crear la cuenta.
 - [x] Agregar el kiosco funcional de autocobro (`public/autocobro.html`).
 - [x] Documentar el diagrama de clases actualizado en `docs/diagrama_clases_actualizado.md`.
+- [x] Aplicar el rediseño visual tropical (selva, banana, turquesa y changos) en el sitio y el kiosco.
 
 ---
 
-_Ultima actualización: 2026-12-01._
+_Ultima actualización: 2026-12-02._

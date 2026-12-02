@@ -4,70 +4,125 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 14px;
-  border: 1px solid transparent;
-  border-radius: var(--radio-pequeno);
-  background: var(--color-primario);
-  color: #fff;
-  font-weight: 600;
+  padding: 10px 18px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd75e, var(--color-primario) 60%, var(--mango));
+  color: #143021;
+  font-weight: 800;
   font-size: 0.85rem;
+  letter-spacing: 0.2px;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease;
+  box-shadow: var(--sombra-boton);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .boton:hover {
-  background: var(--color-primario-hover);
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, var(--color-primario-hover), #ffd75e 60%, var(--color-primario));
+  transform: translateY(-2px) rotate(-0.4deg);
+  box-shadow: 0 5px 0 #b47c00, 0 12px 22px rgba(3, 15, 10, 0.35);
+}
+
+.boton:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #b47c00;
 }
 
 .boton:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
+  filter: grayscale(0.4);
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .boton--secundario {
   background: var(--color-superficie-2);
   border-color: var(--color-borde);
   color: var(--color-texto);
+  box-shadow: none;
 }
 
 .boton--secundario:hover {
-  background: #273044;
+  background: #1d4f37;
+  border-color: var(--color-acento);
+  transform: translateY(-1px);
+  box-shadow: none;
 }
 
 .boton--peligro {
-  background: transparent;
+  background: rgba(255, 107, 107, 0.12);
   border-color: var(--color-peligro);
-  color: var(--color-peligro);
+  color: #ffb3b3;
+  box-shadow: none;
 }
 
 .boton--peligro:hover {
-  background: rgba(255, 93, 115, 0.12);
+  background: rgba(255, 107, 107, 0.22);
+  border-color: #ff8f8f;
+  transform: translateY(-1px);
+  box-shadow: none;
 }
 
 .boton--enlace {
   background: transparent;
   border-color: transparent;
-  color: var(--color-texto-suave);
-  padding: 8px 10px;
+  color: #cfe3c7;
+  padding: 8px 12px;
+  box-shadow: none;
+}
+
+.boton--enlace:hover {
+  background: rgba(46, 196, 182, 0.15);
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
 }
 
 .boton--activo {
-  background: var(--color-primario);
-  color: #fff;
+  background: linear-gradient(180deg, #ffd75e, var(--color-primario) 60%, var(--mango));
+  color: #143021;
+  box-shadow: var(--sombra-boton);
+}
+
+.boton--enlace.boton--activo,
+.boton--enlace.boton--activo:hover {
+  background: linear-gradient(180deg, #ffd75e, var(--color-primario) 60%, var(--mango));
+  color: #143021;
+  box-shadow: var(--sombra-boton);
+  transform: none;
 }
 
 .tarjeta {
-  padding: 18px;
+  position: relative;
+  padding: 20px;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
-  background: var(--color-superficie);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.045), transparent 42%),
+    var(--color-superficie);
   box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento) 55%, var(--coral));
+}
+
+.tarjeta:hover {
+  border-color: rgba(255, 201, 60, 0.55);
+  box-shadow: 0 18px 40px rgba(3, 15, 10, 0.55);
 }
 
 .tarjeta__titulo {
-  font-size: 1.05rem;
+  font-family: var(--tipografia-titulos);
+  font-size: 1.1rem;
+  letter-spacing: 0.2px;
   margin-bottom: 6px;
 }
 
@@ -86,9 +141,11 @@
 }
 
 .tarjeta__precio {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-acento);
+  font-family: var(--tipografia-titulos);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: var(--color-primario);
 }
 
 .campo {
@@ -97,34 +154,53 @@
   min-width: 0;
 }
 
-.campo__etiqueta {
+.campo__etiqueta,
+legend.campo__etiqueta {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-texto-suave);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #cfe3c7;
 }
 
 .campo__control,
 input,
 select {
   width: 100%;
-  padding: 9px 11px;
+  padding: 11px 13px;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-pequeno);
-  background: var(--color-superficie-2);
+  background: #0f3122;
   color: var(--color-texto);
   outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7fa487;
 }
 
 input:focus,
 select:focus {
   border-color: var(--color-primario);
-  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.2);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primario);
+}
+
+select option {
+  background: #0f3122;
+  color: var(--color-texto);
 }
 
 .formulario {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 12px;
+  gap: 14px;
   align-items: end;
 }
 
@@ -153,17 +229,32 @@ fieldset.campo {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border: 1px solid var(--color-borde);
   border-radius: 999px;
-  background: var(--color-superficie-2);
+  background: #0f3122;
   font-size: 0.8rem;
   cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.opcion:hover {
+  border-color: var(--color-primario);
+  background: rgba(255, 201, 60, 0.08);
+  transform: translateY(-1px);
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--color-primario);
+  background: rgba(255, 201, 60, 0.16);
+  color: var(--banana-clara);
+  font-weight: 700;
 }
 
 .opcion input {
   width: auto;
   margin: 0;
+  box-shadow: none;
 }
 
 .etiquetas {
@@ -171,8 +262,15 @@ fieldset.campo {
 }
 
 .recomendados {
-  margin-top: 16px;
-  border-color: var(--color-primario);
+  margin-top: 18px;
+  border-color: rgba(255, 201, 60, 0.6);
+  background:
+    linear-gradient(160deg, rgba(255, 201, 60, 0.1), transparent 55%),
+    var(--color-superficie);
+}
+
+.recomendados .tarjeta__titulo::before {
+  content: "🌟 ";
 }
 
 .recomendaciones {
@@ -188,7 +286,12 @@ fieldset.campo {
   padding: 12px;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-pequeno);
-  background: var(--color-superficie-2);
+  background: #0f3122;
+  transition: border-color 0.15s ease;
+}
+
+.recomendacion:hover {
+  border-color: var(--color-acento);
 }
 
 .tabla {
@@ -199,18 +302,27 @@ fieldset.campo {
 
 .tabla th,
 .tabla td {
-  padding: 11px 13px;
+  padding: 12px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--color-borde);
+  border-bottom: 1px solid rgba(47, 107, 74, 0.6);
   white-space: nowrap;
 }
 
 .tabla th {
-  color: var(--color-texto-suave);
+  color: var(--color-primario);
   font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  background: var(--color-superficie-2);
+  letter-spacing: 0.8px;
+  background: #123a29;
+}
+
+.tabla tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.tabla tbody tr:hover td {
+  background: rgba(46, 196, 182, 0.08);
 }
 
 .tabla tbody tr:last-child td {
@@ -219,47 +331,65 @@ fieldset.campo {
 
 .insignia {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  background: rgba(124, 92, 255, 0.16);
-  color: #c4b8ff;
+  background: rgba(255, 201, 60, 0.16);
+  color: var(--banana-clara);
 }
 
 .insignia--ok {
-  background: rgba(35, 213, 171, 0.14);
-  color: var(--color-acento);
+  background: rgba(46, 196, 182, 0.16);
+  color: #6ff0e2;
 }
 
 .insignia--aviso {
-  background: rgba(255, 200, 87, 0.14);
-  color: var(--color-aviso);
+  background: rgba(255, 183, 3, 0.18);
+  color: #ffd166;
 }
 
 .insignia--peligro {
-  background: rgba(255, 93, 115, 0.14);
-  color: var(--color-peligro);
+  background: rgba(255, 107, 107, 0.16);
+  color: #ffb3b3;
 }
 
 .medidor {
-  padding: 16px;
+  position: relative;
+  padding: 18px;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
-  background: var(--color-superficie);
+  background:
+    linear-gradient(160deg, rgba(46, 196, 182, 0.1), transparent 55%),
+    var(--color-superficie);
+  box-shadow: 0 10px 24px rgba(3, 15, 10, 0.35);
+  overflow: hidden;
+}
+
+.medidor::after {
+  content: "";
+  position: absolute;
+  inset: auto -30px -40px auto;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 201, 60, 0.14), transparent 70%);
 }
 
 .medidor__etiqueta {
   font-size: 0.75rem;
+  font-weight: 700;
   color: var(--color-texto-suave);
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.7px;
 }
 
 .medidor__valor {
   margin-top: 6px;
-  font-size: 1.5rem;
-  font-weight: 700;
+  font-family: var(--tipografia-titulos);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--color-primario);
 }
 
 .toast {
@@ -268,32 +398,44 @@ fieldset.campo {
   bottom: 20px;
   z-index: 50;
   max-width: min(380px, calc(100% - 40px));
-  padding: 13px 17px;
-  border: 1px solid var(--color-acento);
-  border-radius: var(--radio-pequeno);
-  background: var(--color-superficie-2);
+  padding: 14px 18px;
+  border: 2px solid var(--color-acento);
+  border-left-width: 6px;
+  border-radius: 14px;
+  background: #143a29;
+  color: var(--color-texto);
   box-shadow: var(--sombra);
   font-size: 0.88rem;
 }
 
-.toast[hidden] {
-  display: none;
+.toast::before {
+  content: "🍌 ";
 }
 
 .toast--error {
   border-color: var(--color-peligro);
 }
 
+.toast--error::before {
+  content: "🙈 ";
+}
+
+.toast[hidden] {
+  display: none;
+}
+
 .vacio {
-  padding: 26px;
+  padding: 28px;
   text-align: center;
   color: var(--color-texto-suave);
   border: 1px dashed var(--color-borde);
   border-radius: var(--radio);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .separador {
-  height: 1px;
-  background: var(--color-borde);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--color-borde), transparent);
   margin: 22px 0;
 }

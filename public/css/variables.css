@@ -1,19 +1,34 @@
 :root {
-  --color-fondo: #0d1117;
-  --color-superficie: #161b25;
-  --color-superficie-2: #1e2532;
-  --color-borde: #2b3445;
-  --color-texto: #e8edf5;
-  --color-texto-suave: #9aa7bd;
-  --color-primario: #7c5cff;
-  --color-primario-hover: #947bff;
-  --color-acento: #23d5ab;
-  --color-peligro: #ff5d73;
-  --color-aviso: #ffc857;
+  /* Paleta tropical: selva, banana, mango, turquesa y coral. */
+  --jungla-noche: #0a2116;
+  --jungla: #0f2f20;
+  --hoja: #123a29;
+  --hoja-clara: #17452f;
+  --musgo: #2f6b4a;
+  --banana: #ffc93c;
+  --banana-clara: #ffe08a;
+  --mango: #ffb703;
+  --turquesa: #2ec4b6;
+  --coral: #ff7b54;
+  --crema: #f6f2df;
 
-  --radio: 12px;
-  --radio-pequeno: 8px;
-  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --color-fondo: var(--jungla-noche);
+  --color-superficie: var(--jungla);
+  --color-superficie-2: var(--hoja);
+  --color-borde: var(--musgo);
+  --color-texto: #f3f7e7;
+  --color-texto-suave: #a9c6ab;
+  --color-primario: var(--banana);
+  --color-primario-hover: var(--banana-clara);
+  --color-acento: var(--turquesa);
+  --color-peligro: #ff6b6b;
+  --color-aviso: var(--banana);
+
+  --radio: 18px;
+  --radio-pequeno: 12px;
+  --sombra: 0 14px 34px rgba(3, 15, 10, 0.5);
+  --sombra-boton: 0 3px 0 #b47c00, 0 8px 18px rgba(3, 15, 10, 0.3);
   --espacio: 16px;
-  --tipografia: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tipografia: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --tipografia-titulos: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
 }

@@ -1,12 +1,17 @@
 .kiosco {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) 400px;
   gap: 24px;
   align-items: start;
 }
 
 .kiosco__buscador {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+  box-shadow: 0 10px 24px rgba(3, 15, 10, 0.3);
 }
 
 .kiosco__buscador input {
@@ -19,32 +24,44 @@
 
 .kiosco__carrito {
   position: sticky;
-  top: 92px;
+  top: 100px;
+}
+
+.kiosco__carrito .tarjeta {
+  border-color: rgba(255, 201, 60, 0.45);
 }
 
 .carrito {
   display: grid;
   gap: 10px;
-  margin: 14px 0;
+  margin: 16px 0;
 }
 
 .carrito__linea {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px;
-  padding: 10px;
+  padding: 12px;
   border: 1px solid var(--color-borde);
+  border-left: 5px solid var(--color-primario);
   border-radius: var(--radio-pequeno);
-  background: var(--color-superficie-2);
+  background: #0f3122;
+  transition: border-color 0.15s ease;
+}
+
+.carrito__linea:hover {
+  border-color: var(--color-acento);
+  border-left-color: var(--color-primario);
 }
 
 .carrito__nombre {
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .carrito__precio {
-  color: var(--color-acento);
-  font-weight: 700;
+  color: var(--color-primario);
+  font-weight: 800;
   text-align: right;
 }
 
@@ -56,23 +73,28 @@
 }
 
 .carrito__controles .boton {
-  padding: 4px 9px;
+  padding: 5px 12px;
+  min-width: 38px;
 }
 
 .kiosco__total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 14px 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-borde);
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffd75e, var(--color-primario) 60%, var(--mango));
+  color: #143021;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2), 0 6px 0 #b47c00;
 }
 
 .kiosco__total strong {
-  color: var(--color-acento);
-  font-size: 1.5rem;
+  color: #143021;
+  font-family: var(--tipografia-titulos);
+  font-size: 1.7rem;
+  letter-spacing: 0.3px;
 }
 
 .pago {
@@ -80,26 +102,46 @@
   gap: 12px;
 }
 
+.pago .boton {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 0.95rem;
+}
+
 .pago__cambio {
-  min-height: 24px;
+  min-height: 26px;
   font-size: 0.9rem;
+  font-weight: 600;
   color: var(--color-acento);
 }
 
 .pago__cambio--falta {
-  color: var(--color-aviso);
+  color: #ffd166;
 }
 
 .recibo {
-  margin-top: 16px;
-  padding: 14px;
-  border: 1px dashed var(--color-acento);
-  border-radius: var(--radio-pequeno);
-  background: rgba(35, 213, 171, 0.06);
+  position: relative;
+  margin-top: 18px;
+  padding: 16px;
+  border: 2px dashed var(--color-acento);
+  border-radius: var(--radio);
+  background: rgba(46, 196, 182, 0.07);
+  box-shadow: 0 10px 24px rgba(3, 15, 10, 0.3);
+}
+
+.recibo::before {
+  content: "🧾";
+  position: absolute;
+  top: -14px;
+  right: 14px;
+  font-size: 1.4rem;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
 }
 
 .recibo h3 {
   margin-bottom: 8px;
+  font-family: var(--tipografia-titulos);
+  color: #8ff5e9;
 }
 
 .recibo__linea {
@@ -113,8 +155,8 @@
 .recibo__linea--total {
   margin-top: 8px;
   padding-top: 8px;
-  border-top: 1px solid var(--color-borde);
-  font-weight: 700;
+  border-top: 1px dashed var(--color-acento);
+  font-weight: 800;
 }
 
 @media (max-width: 880px) {

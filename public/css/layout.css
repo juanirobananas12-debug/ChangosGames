@@ -1,8 +1,24 @@
 body {
-  background: radial-gradient(circle at top left, #1a2030 0%, var(--color-fondo) 55%);
+  min-height: 100vh;
+  background-color: var(--color-fondo);
+  background-image:
+    radial-gradient(circle at 12% -8%, rgba(46, 196, 182, 0.2), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(255, 201, 60, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 110%, rgba(255, 123, 84, 0.14), transparent 48%);
+  background-attachment: fixed;
   color: var(--color-texto);
   font-family: var(--tipografia);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--banana);
+  color: #143021;
+}
+
+:focus-visible {
+  outline: 2px solid var(--turquesa);
+  outline-offset: 2px;
 }
 
 .topbar {
@@ -13,10 +29,11 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--espacio);
-  padding: 14px clamp(16px, 4vw, 48px);
-  background: rgba(13, 17, 23, 0.92);
-  border-bottom: 1px solid var(--color-borde);
-  backdrop-filter: blur(10px);
+  padding: 12px clamp(16px, 4vw, 48px);
+  background: linear-gradient(180deg, rgba(10, 33, 22, 0.98), rgba(10, 33, 22, 0.9));
+  border-bottom: 3px solid var(--color-primario);
+  box-shadow: 0 12px 30px rgba(3, 15, 10, 0.45);
+  backdrop-filter: blur(12px);
 }
 
 .topbar__marca {
@@ -29,28 +46,47 @@ body {
 .logo {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radio-pequeno);
-  background: linear-gradient(135deg, var(--color-primario), var(--color-acento));
-  font-weight: 800;
-  letter-spacing: -1px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #1a4a31;
+  border-radius: 50% 50% 46% 54%;
+  background: radial-gradient(circle at 35% 28%, var(--banana-clara), var(--banana) 55%, #eda600);
+  box-shadow: 0 4px 0 rgba(3, 15, 10, 0.35), inset 0 0 0 3px rgba(255, 255, 255, 0.18);
+  font-size: 0;
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease;
+}
+
+.logo::before {
+  content: "🐵";
+  font-size: 24px;
+  line-height: 1;
+}
+
+.topbar__marca:hover .logo {
+  transform: rotate(4deg) scale(1.06);
 }
 
 .topbar__marca h1 {
-  font-size: 1.1rem;
-  letter-spacing: 0.5px;
+  font-family: var(--tipografia-titulos);
+  font-size: 1.22rem;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 0 rgba(3, 15, 10, 0.4);
 }
 
 .topbar__marca p {
   font-size: 0.75rem;
-  color: var(--color-texto-suave);
+  color: var(--banana-clara);
+}
+
+.topbar__marca p::before {
+  content: "🍌 ";
 }
 
 .topbar__nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .topbar__sesion {
@@ -64,7 +100,7 @@ body {
 .contenedor {
   width: min(1200px, 100% - 32px);
   margin: 0 auto;
-  padding: 28px 0 64px;
+  padding: 32px 0 70px;
 }
 
 .seccion[hidden] {
@@ -77,11 +113,24 @@ body {
   align-items: end;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .seccion__cabecera h2 {
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-family: var(--tipografia-titulos);
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 0 rgba(3, 15, 10, 0.4);
+}
+
+.seccion__cabecera h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--banana), var(--turquesa));
 }
 
 .seccion__cabecera p {
@@ -92,13 +141,13 @@ body {
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .columnas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .fila {
@@ -118,6 +167,7 @@ body {
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   background: var(--color-superficie);
+  box-shadow: var(--sombra);
 }
 
 @media (max-width: 720px) {
@@ -128,5 +178,13 @@ body {
   .topbar__nav {
     order: 3;
     width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
